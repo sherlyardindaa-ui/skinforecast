@@ -45,10 +45,7 @@
             <span class="h-px flex-1 bg-line"></span>atau<span class="h-px flex-1 bg-line"></span>
         </div>
 
-        <a href="{{ route('google.redirect') }}"
-           class="inline-flex h-[50px] w-full items-center justify-center rounded-xl border border-line bg-white text-sm font-semibold text-maroon-500 transition hover:bg-cream-200">
-            Daftar dengan Google
-        </a>
+        <x-google-button label="Daftar dengan Google" />
 
         <p class="pt-2 text-center">
             <a href="{{ route('login') }}" class="text-[13px] font-medium text-maroon-500">Sudah punya akun? Masuk</a>

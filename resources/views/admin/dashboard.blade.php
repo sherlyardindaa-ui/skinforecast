@@ -1,15 +1,11 @@
-<x-app-layout>
-    <x-slot name="header">
-        <h2 class="text-xl font-semibold leading-tight text-cocoa-900">
-            Dashboard Admin
-        </h2>
-    </x-slot>
+<x-guest-layout>
+    <h1 class="text-xl font-semibold text-ink">Dashboard Admin</h1>
+    <p class="mt-2 text-sm text-muted">
+        Halo, {{ auth()->user()->name }}. Halaman admin dibuat pada tahap berikutnya.
+    </p>
 
-    <div class="py-12">
-        <div class="mx-auto max-w-7xl sm:px-6 lg:px-8">
-            <div class="rounded-2xl bg-blush-200 p-6 text-cocoa-800">
-                Halo, {{ auth()->user()->name }}. Ini halaman admin sementara.
-            </div>
-        </div>
-    </div>
-</x-app-layout>
+    <form method="POST" action="{{ route('logout') }}" class="mt-6">
+        @csrf
+        <x-primary-button>Keluar</x-primary-button>
+    </form>
+</x-guest-layout>

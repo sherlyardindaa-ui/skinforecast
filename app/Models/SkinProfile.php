@@ -15,6 +15,14 @@ class SkinProfile extends Model
         'sensitif' => 'Sensitif',
     ];
 
+    public const SKIN_TYPE_DESCRIPTIONS = [
+        'berminyak' => 'Kulit cenderung mengilap.',
+        'kering' => 'Kulit terasa kencang atau kasar.',
+        'kombinasi' => 'Berminyak di T-zone, normal di area lain.',
+        'normal' => 'Terasa seimbang dan nyaman.',
+        'sensitif' => 'Mudah bereaksi atau kemerahan.',
+    ];
+
     public const CONCERNS = [
         'jerawat' => 'Jerawat',
         'minyak_berlebih' => 'Minyak berlebih',

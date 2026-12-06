@@ -14,6 +14,7 @@ return Application::configure(basePath: dirname(__DIR__))
     ->withMiddleware(function (Middleware $middleware): void {
         $middleware->alias([
             'role' => \App\Http\Middleware\EnsureUserHasRole::class,
+            'profile.complete' => \App\Http\Middleware\EnsureSkinProfileComplete::class,
         ]);
 
         // Pengguna yang sudah login diarahkan sesuai perannya
