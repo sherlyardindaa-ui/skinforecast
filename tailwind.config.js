@@ -41,6 +41,11 @@ export default {
                     400: '#d5a06a',
                     700: '#8b632c',
                 },
+                                ok: {
+                    50: '#eaf0e9',
+                    500: '#647c70',
+                    600: '#4f705c',
+                },
                 // Alias lama agar halaman sementara tetap tampil
                 cocoa: {
                     700: '#79645d',

@@ -8,10 +8,12 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
 class PhotoAnalysis extends Model
 {
     protected $fillable = [
+        'skin_type_label',
         'skin_type_note',
         'concern_title',
         'concern_note',
         'care_note',
+        'source',
         'analyzed_at',
     ];
 

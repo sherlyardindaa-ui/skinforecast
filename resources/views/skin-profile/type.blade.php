@@ -21,6 +21,26 @@
             </div>
 
             <x-input-error :messages="$errors->get('skin_type')" class="mt-3" />
+
+            @if ($needsConsent)
+                <div class="mt-8 rounded-2xl bg-cream-200 p-6">
+                    <p class="text-[13px] font-semibold text-maroon-500">Satu langkah lagi</p>
+                    <p class="mt-1 text-[11px] text-muted">Layanan ini hanya tersedia untuk pengguna usia 18 tahun ke atas.</p>
+
+                    <div class="mt-4 max-w-sm">
+                        <x-input-label for="birth_date" value="Tanggal lahir · minimal 18 tahun" />
+                        <x-text-input id="birth_date" type="date" name="birth_date" :value="old('birth_date')" :max="now()->subYears(18)->toDateString()" required />
+                        <x-input-error :messages="$errors->get('birth_date')" class="mt-2" />
+                    </div>
+
+                    <label for="privacy_consent" class="mt-4 flex items-center gap-3">
+                        <input id="privacy_consent" type="checkbox" name="privacy_consent" value="1" @checked(old('privacy_consent'))
+                               class="h-5 w-5 rounded-[5px] border-line text-maroon-500 focus:ring-maroon-500">
+                        <span class="text-xs text-muted">Saya menyetujui penggunaan data (privasi).</span>
+                    </label>
+                    <x-input-error :messages="$errors->get('privacy_consent')" class="mt-2" />
+                </div>
+            @endif
         </div>
 
         <div class="mt-auto flex items-center justify-between pt-10">

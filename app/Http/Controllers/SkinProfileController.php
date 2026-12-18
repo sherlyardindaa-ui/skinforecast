@@ -15,26 +15,49 @@ class SkinProfileController extends Controller
         return redirect()->route('skin-profile.type');
     }
 
-    // Langkah 1: tipe kulit
+        // Langkah 1: tipe kulit
     public function type(Request $request): View
     {
+        $user = $request->user();
+
         return view('skin-profile.type', [
-            'profile' => $request->user()->skinProfile,
+            'profile' => $user->skinProfile,
             'types' => SkinProfile::SKIN_TYPES,
             'descriptions' => SkinProfile::SKIN_TYPE_DESCRIPTIONS,
+            'needsConsent' => ! $user->birth_date || ! $user->privacy_consent_at,
         ]);
     }
 
     public function storeType(Request $request): RedirectResponse
     {
-        $data = $request->validate([
+        $user = $request->user();
+        $needsConsent = ! $user->birth_date || ! $user->privacy_consent_at;
+
+        $rules = [
             'skin_type' => ['required', Rule::in(array_keys(SkinProfile::SKIN_TYPES))],
-        ], [
+        ];
+
+        if ($needsConsent) {
+            $rules['birth_date'] = ['required', 'date', 'before_or_equal:'.now()->subYears(18)->toDateString()];
+            $rules['privacy_consent'] = ['accepted'];
+        }
+
+        $data = $request->validate($rules, [
             'skin_type.required' => 'Pilih salah satu tipe kulit.',
             'skin_type.in' => 'Tipe kulit tidak valid.',
+            'birth_date.required' => 'Tanggal lahir wajib diisi.',
+            'birth_date.before_or_equal' => 'Layanan ini hanya tersedia untuk pengguna usia 18 tahun ke atas.',
+            'privacy_consent.accepted' => 'Anda harus menyetujui penggunaan data untuk melanjutkan.',
         ]);
 
-        $request->user()->skinProfile()->updateOrCreate([], ['skin_type' => $data['skin_type']]);
+        if ($needsConsent) {
+            $user->update([
+                'birth_date' => $data['birth_date'],
+                'privacy_consent_at' => now(),
+            ]);
+        }
+
+        $user->skinProfile()->updateOrCreate([], ['skin_type' => $data['skin_type']]);
 
         return redirect()->route('skin-profile.concern');
     }

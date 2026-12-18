@@ -10,9 +10,12 @@ class EnsureSkinProfileComplete
 {
     public function handle(Request $request, Closure $next): Response
     {
-        $profile = $request->user()?->skinProfile;
+        $user = $request->user();
+        $profile = $user?->skinProfile;
 
-        if (! $profile || ! $profile->isComplete()) {
+        $needsConsent = ! $user?->birth_date || ! $user?->privacy_consent_at;
+
+        if ($needsConsent || ! $profile || ! $profile->isComplete()) {
             return redirect()->route('skin-profile.type');
         }
 

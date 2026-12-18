@@ -53,4 +53,9 @@ class Product extends Model
     {
         return 'Rp '.number_format($this->price, 0, ',', '.');
     }
+
+    public function imageUrl(): ?string
+    {
+        return $this->image_path ? asset('storage/'.ltrim($this->image_path, '/')) : null;
+    }
 }

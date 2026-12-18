@@ -5,6 +5,9 @@ use App\Http\Controllers\Admin\DashboardController as AdminDashboardController;
 use App\Http\Controllers\Auth\GoogleController;
 use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\ForecastController;
+use App\Http\Controllers\PhotoAnalysisController;
+use App\Http\Controllers\ProductController;
+use App\Http\Controllers\RoutineController;
 use App\Http\Controllers\SkinProfileController;
 use Illuminate\Support\Facades\Route;
 
@@ -39,6 +42,16 @@ Route::middleware(['auth', 'role:user'])->group(function () {
     Route::middleware('profile.complete')->group(function () {
         Route::get('/dashboard', [DashboardController::class, 'index'])->name('dashboard');
         Route::get('/prakiraan', [ForecastController::class, 'index'])->name('forecast.index');
+
+        // Analisis foto
+        Route::get('/analisis-foto', [PhotoAnalysisController::class, 'create'])->name('photo.create');
+        Route::post('/analisis-foto', [PhotoAnalysisController::class, 'store'])->name('photo.store');
+        Route::get('/analisis-foto/hasil', [PhotoAnalysisController::class, 'show'])->name('photo.show');
+
+        // Rekomendasi dan produk
+        Route::get('/rekomendasi', [RoutineController::class, 'index'])->name('routine.index');
+        Route::get('/produk', [ProductController::class, 'index'])->name('products.index');
+        Route::get('/produk/{product}', [ProductController::class, 'show'])->name('products.show');
     });
 });
 
